@@ -1704,3 +1704,16 @@ const app = new TherapeuticYogaApp();
 
 // Make app globally available for onclick handlers
 window.app = app;
+
+// --- al final de app.js ---
+
+// Solo inicializar en entorno de navegador, no en pruebas
+if (typeof window !== 'undefined' && !window.__TEST__) {
+  const app = new TherapeuticYogaApp();
+  window.app = app;
+}
+
+// Exportar para Jest (CommonJS)
+if (typeof module !== 'undefined') {
+  module.exports = { TherapeuticYogaApp, SweetAlerts };
+}
